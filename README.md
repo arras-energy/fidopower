@@ -1,4 +1,48 @@
+# FIDOpower
+
+[![Validation](https://github.com/arras-energy/fidopower/actions/workflows/validate.yaml/badge.svg)](https://github.com/arras-energy/fidopower/actions/workflows/validate.yaml)
+
 The FIDOpower application supports Arras Energy by providing an environment in which users can access, run, end modify tools often used with `arras` and its modules.  FIDOpower tools are implemented as [Marimo notebooks](https://marimo.io/) that are run in an `arras` environment and therefore provide users with full access to all the libraries and modules available in `arras`.
+
+## Installation
+
+FIDOpower runs in the `arras` environment (Python 3.12). Install it with pip:
+
+    pip install git+https://github.com/arras-energy/fidopower
+
+or, once a version is released, with the Eudoxys Package Manager
+(`epm install fidopower`).
+
+Either installs `marimo` and `arras` if they are missing. Git must be
+installed and on the `PATH`.
+
+## Usage
+
+    fidopower [-f FOLDER] [-p PORT] [--headless]
+
+serves the main page on `http://127.0.0.1:8090/` (with a random access
+token in the URL) and opens it in a browser. The working folder defaults
+to the last one used, or `$ARRAS_PROJECTS`, or `~/arras-projects`. Run
+`fidopower --help` for every option. The package documentation is in the
+docstrings, starting with `src/fidopower/__init__.py`.
+
+Remote actions (clone, pull, fetch, push, sync) use the git credentials
+already configured for the user (credential helper or SSH agent). Set
+`GITHUB_TOKEN` to raise GitHub's limit on repository listings.
+
+## Maintenance
+
+    python3.12 -m venv .venv && . .venv/bin/activate
+    pip install -e . pytest pytest-cov
+    pytest                          # tests, about 10 seconds, no network
+    fidopower --edit                # edit the main page notebook in marimo
+    python .github/check_manifest.py
+
+See [CLAUDE.md](CLAUDE.md), [DESIGN.md](DESIGN.md), and
+[MANIFEST.md](MANIFEST.md) before changing the code, and
+[CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+
+The sections below are the specification of the main page.
 
 ## Main page
 

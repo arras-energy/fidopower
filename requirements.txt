@@ -1,0 +1,5 @@
+# Third-party dependencies (read by pyproject.toml)
+# the main page and the tools are marimo notebooks; uvicorn (a marimo dependency) serves the page
+marimo
+# FIDOpower tools run in the arras environment
+arras @ git+https://github.com/arras-energy/arras
