@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.dynamic]
+dependencies = {file=["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+fidopower = ["*.css"]
+
+[project]
+name = "fidopower"
+version = "0.0.0"
+description = "FIDOpower tool environment for Arras Energy"
+authors = [
+    {name = "David P. Chassin <dchassin@eudoxys.com>"},
+    ]
+maintainers = [
+    {name = "David P. Chassin <dchassin@eudoxys.com>"},
+    ]
+readme = "README.md"
+requires-python = "== 3.12.*"
+keywords = ["github","python","arras","marimo","fidopower"]
+license = "MIT"
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3 :: Only",
+    ]
+dynamic = ["dependencies"]
+
+[project.urls]
+Homepage = "https://github.com/arras-energy/fidopower"
+Repository = "https://github.com/arras-energy/fidopower.git"
+Issues = "https://github.com/arras-energy/fidopower/issues"
+
+[project.scripts]
+fidopower = "fidopower.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["src/fidopower/_test"]
+
+# Test coverage (CI runs `pytest --cov`; needs pytest-cov); informational only
+[tool.coverage.run]
+source_pkgs = ["fidopower"]
+omit = ["*/fidopower/_test/*"]
+branch = true
+relative_files = true
+
+[tool.coverage.paths]
+# CI installs non-editable: report site-packages files as the source tree
+source = ["src/fidopower/","*/site-packages/fidopower/"]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+precision = 1
