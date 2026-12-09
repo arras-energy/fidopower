@@ -25,7 +25,8 @@
 
 .fp-toolbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
 .fp-source { flex-wrap: nowrap; }
-.fp-source > :first-child { flex: 1; }
+.fp-source > .fp-label { white-space: nowrap; }
+.fp-source > .fp-grow { display: block; flex: 1; min-width: 0; } /* marimo's input fills its parent (full_width) */
 .fp-sep { width: 1px; align-self: stretch; background: var(--fp-line); margin: 0 6px; }
 
 .fp-menu { position: relative; }

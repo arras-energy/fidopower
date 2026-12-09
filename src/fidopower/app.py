@@ -626,15 +626,15 @@ def _(
         repos = catalog_cache[key]
 
         elements = {
-            "source": mo.ui.text(value=source, label="Repositories from", full_width=True,
-                on_change=set_source),
+            "source": mo.ui.text(value=source, full_width=True, on_change=set_source),
             "reload": mo.ui.button(label="Refresh", on_click=reload,
                 tooltip="Read the repository list and check for updates again"),
         }
         if isinstance(repos, str):
             error = f'<p class="fp-error">{esc(repos)}</p>'
             return mo.ui.dictionary(elements), lambda e: mo.Html(
-                f'<div class="fp-toolbar fp-source">{e["source"]}{e["reload"]}</div>{error}')
+                f'<div class="fp-toolbar fp-source"><span class="fp-label">Repositories from</span>'
+                f'<span class="fp-grow">{e["source"]}</span>{e["reload"]}</div>{error}')
 
         subs = Submodules(ws.path(project)) if project else None
         members = subs.list() if subs else {}
@@ -695,7 +695,8 @@ def _(
             - set(p for _, p, _ in rows if p))
 
         def view(e):
-            parts = [f'<div class="fp-toolbar fp-source">{e["source"]}{e["reload"]}</div>']
+            parts = [f'<div class="fp-toolbar fp-source"><span class="fp-label">Repositories from</span>'
+                f'<span class="fp-grow">{e["source"]}</span>{e["reload"]}</div>']
             if not project:
                 parts.append('<p class="fp-muted">Select a project in the Projects tab to add, '
                     'synchronize, run, edit, or delete these repositories.</p>')

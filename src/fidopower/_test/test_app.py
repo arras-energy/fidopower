@@ -23,6 +23,7 @@ def test_notebook_runs(tmp_path):
     assert "No data repositories found." in defs["data_view"].text \
         or "fp-error" in defs["data_view"].text # GitHub may be unreachable
     assert "Select a project" in defs["library_view"].text
+    assert "Repositories from</span><span class=\"fp-grow\">" in defs["library_view"].text # label, input, Refresh on one line
     assert "FIDO" in defs["topbar"].text
 
 def test_cli_version(capsys):
