@@ -41,10 +41,11 @@ The `fidopower` command serves the main page, itself a marimo notebook
 
   1. **Top bar.** The brand (a popup with the name, version, copyright, and
      disclaimers), the working folder selector (recent folders, or another
-     folder entered by the user), the selected project, and Exit. Exit asks
-     for confirmation, names the projects with uncommitted changes (unsaved
-     data), then stops the server and every marimo server started from the
-     page.
+     folder entered by the user), the selected project, and Exit, on one row
+     across the full width of the window. Exit asks for confirmation, names
+     the projects with uncommitted changes (unsaved data), stops the server
+     and every marimo server started from the page, and closes the window
+     once the server has exited.
 
   2. **Projects tab.** The git repositories of the working folder with their
      size and last change time, sortable by each, with Hide, Archive,
@@ -70,9 +71,10 @@ The page reads and changes only the working folder, the user settings file
 What is not promised
 --------------------
 
-  - Exit cannot close the browser window: browsers let a page close only
-    windows that it opened itself. The page says that the server has
-    stopped, and the window can then be closed.
+  - Exit closes the browser window only when the browser allows a script to
+    close it: a window opened by `fidopower` (one history entry) or by a
+    script. Otherwise the page says that the server has stopped, and the
+    window can be closed by hand.
 
   - Remote actions need credentials already set up for git (credential
     helper or SSH agent); git is never allowed to prompt for a password, so

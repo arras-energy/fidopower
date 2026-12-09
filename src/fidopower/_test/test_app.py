@@ -25,6 +25,7 @@ def test_notebook_runs(tmp_path):
     assert "Select a project" in defs["library_view"].text
     assert "Repositories from</span><span class=\"fp-grow\">" in defs["library_view"].text # label, input, Refresh on one line
     assert "FIDO" in defs["topbar"].text
+    assert '<span class="fp-label">Working folder</span>' in defs["topbar"].text
 
 def test_cli_version(capsys):
     assert cli.main(["-V"]) == 0

@@ -1,6 +1,6 @@
 # arras-energy/fidopower — application design (draft 1)
 
-Status: initial implementation, 2026-12-06 (arras-energy/fidopower#1); decisions below await the maintainer's review.
+Status: initial implementation, 2026-12-06 (arras-energy/fidopower#1); full-window layout and closing on Exit, 2026-12-09; decisions below await the maintainer's review.
 
 ## Purpose
 
@@ -36,7 +36,8 @@ repository's `DESIGN.md` group 16) and the content of the tools themselves.
 | 14 | Sync is enabled when the submodule's remote branch (`@{upstream}`, else `origin/HEAD`) has commits that the checked-out submodule commit lacks; Sync runs `git submodule update --remote`. Update checks fetch from the remote when the tab is shown and are cached until Refresh. |
 | 15 | Run and Edit start `marimo run FOLDER` and `marimo edit FOLDER` on the submodule folder as separate servers on `127.0.0.1` with random tokens, one per mode and folder, and open them in a new browser tab. Exit stops them. |
 | 16 | Dialogs (New, Show, Clone, Rename, Commit, Attach, Branch) and confirmations (Delete, Revert, Detach, submodule Delete, Exit) appear between the top bar and the tab bar; messages from git are shown there too. |
-| 17 | Look follows the `arras` editor (dark top bar, accent color `#1f6f5c`), in `src/fidopower/fidopower.css`. The brand popup is an HTML `<details>` element (marimo has no modal). |
+| 17 | Look follows the `arras` editor (dark top bar, accent color `#1f6f5c`), in `src/fidopower/fidopower.css`. The brand popup is an HTML `<details>` element (marimo has no modal). The page fills the window: marimo's run-mode padding and its "…" app menu are removed by CSS (revised 2026-12-09). |
+| 18 | The top bar stays on one row: the "other folder" field and the project name shrink so Exit stays at the right. After Exit, the page polls the server and closes the window when the server stops answering; a browser that refuses (window not opened by `fidopower` or a script) leaves the "stopped" message (2026-12-09). |
 
 ## Conventions inherited
 

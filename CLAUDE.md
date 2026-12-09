@@ -65,8 +65,15 @@ Exit.
 
 - The Remote menu (`<details>`) stays open after an action because marimo
   keeps the element's DOM state across re-renders.
-- Exit cannot close the browser window (browsers forbid it); the page
-  shows "FIDOpower has stopped" instead.
+- Exit closes the window only when the browser allows it (a window opened
+  by `fidopower`, with one history entry); otherwise the page shows
+  "FIDOpower has stopped". The close script runs in a `srcdoc` iframe
+  because marimo removes scripts and inline handlers from page output.
+- `fidopower.css` reaches into marimo's page by its class names (`#App`
+  padding, `.output-area`, the fixed `top-0 right-0` app menu) to fill the
+  window and hide the "…" menu; a marimo upgrade can change these.
+- Labels of marimo inputs are in shadow roots that page CSS cannot style,
+  so the top bar and the catalog tabs put their labels in plain spans.
 - Run and Edit servers listen on `127.0.0.1`: they work only when the
   browser runs on the same computer as FIDOpower.
 - In `fidopower --edit`, Exit cannot stop the marimo edit server.

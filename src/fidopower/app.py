@@ -183,8 +183,7 @@ def _(
     if get_folder() not in _recent:
         _recent = [get_folder()] + _recent
     folder_select = mo.ui.dropdown(
-        options=_recent, value=get_folder(), on_change=_use_folder,
-        label="Working folder", searchable=True,
+        options=_recent, value=get_folder(), on_change=_use_folder, searchable=True,
     )
     folder_entry = mo.ui.text(
         placeholder="other folder…", on_change=_use_folder,
@@ -222,8 +221,10 @@ are the responsibility of their users.</p>
         else '<span class="fp-crumb fp-muted">no project selected</span>'
     )
     topbar = mo.Html(
-        f'<div class="fp-topbar">{_brand}{folder_select}{folder_entry}{_crumb}'
-        f'<span class="fp-spacer"></span>{exit_button}</div>'
+        f'<div class="fp-topbar">{_brand}<span class="fp-label">Working folder</span>'
+        f'<span class="fp-fixed">{folder_select}</span>'
+        f'<span class="fp-shrink fp-entry">{folder_entry}</span>{_crumb}'
+        f'<span class="fp-spacer"></span><span class="fp-fixed">{exit_button}</span></div>'
     )
     return exit_button, folder_entry, folder_select, topbar
 
@@ -418,7 +419,26 @@ def _(
     _notice = get_notice()
     dismiss_button = mo.ui.button(label="×", on_click=lambda _: set_notice(None))
     if get_stopped():
-        dialog = mo.callout(mo.md("**FIDOpower has stopped.** You can close this window."), kind="neutral")
+        # Close the window once the server stops answering. Scripts in page output are
+        # removed by marimo, but a srcdoc iframe runs them with the page's origin. Browsers
+        # let a script close only a window opened by a script or with a single history
+        # entry (as when `fidopower` opens it); otherwise the message stays.
+        _closer = mo.iframe("""<script>
+const page = window.top;
+async function closeWhenStopped() {
+  for (let i = 0; i < 120; i++) {
+    try { await fetch(page.location.origin + "/?stopped=" + Date.now(), {cache: "no-store"}); }
+    catch (err) { page.close(); return; }
+    await new Promise(done => setTimeout(done, 500));
+  }
+}
+closeWhenStopped();
+</script>""", height="0px")
+        dialog = mo.vstack([
+            mo.callout(mo.md("**FIDOpower has stopped.** This window closes when the server has "
+                "exited; if it stays open, you can close it."), kind="neutral"),
+            _closer,
+        ])
     else:
         dialog = mo.vstack([
             x for x in [
@@ -761,7 +781,7 @@ def _(
     # page layout: top bar, notices and dialogs, tab bar
     tabbar = None
     if get_stopped():
-        page = mo.vstack([topbar, dialog])
+        page = mo.vstack([topbar, mo.vstack([dialog]).style(padding="0 14px")])
     else:
         tabbar = mo.ui.tabs(
             {
@@ -773,7 +793,7 @@ def _(
             value=get_tab(),
             on_change=set_tab,
         )
-        page = mo.vstack([topbar, dialog, tabbar])
+        page = mo.vstack([topbar, mo.vstack([dialog, tabbar]).style(padding="0 14px")])
     page
     return page, tabbar
 

@@ -9,9 +9,23 @@
   --fp-err: #b42318;
 }
 
-.fp-topbar { display: flex; align-items: center; gap: 12px; padding: 8px 14px; background: var(--fp-bar); color: var(--fp-bar-ink); border-radius: 6px; flex-wrap: wrap; }
+/* fill the window: remove the page padding and margins of marimo run mode */
+#App > div, #App > div > div { padding: 0 !important; }
+#App .output-area { padding: 0 !important; }
+#App .marimo-cell .output { margin: 0 !important; }
+/* hide marimo's app menu ("…" in the upper right corner) */
+#App [class~="fixed"][class~="top-0"][class~="right-0"] { display: none !important; }
+
+/* top bar: one row; the folder controls and the project name shrink so Exit stays on the right */
+.fp-topbar { display: flex; align-items: center; gap: 12px; padding: 8px 14px; background: var(--fp-bar); color: var(--fp-bar-ink); flex-wrap: nowrap; }
+.fp-shrink { display: block; flex: 0 1 auto; min-width: 0; overflow: hidden; }
+.fp-entry { flex-basis: 180px; }
+.fp-fixed { display: block; flex: none; }
+.fp-crumb { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 0 1 auto; }
+.fp-brand { flex: none; }
 .fp-topbar label, .fp-topbar span { color: var(--fp-bar-ink); }
-.fp-spacer { flex: 1; }
+.fp-topbar .fp-label { white-space: nowrap; flex: none; }
+.fp-spacer { flex: 1 1 0; min-width: 0; }
 .fp-crumb { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; color: #9aa5a1; }
 .fp-topbar .fp-muted { color: #7d8884; }
 
